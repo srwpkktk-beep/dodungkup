@@ -1,0 +1,55 @@
+<!doctype html>
+
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tarot Deck — สุ่มไพ่ 3 ใบ</title>
+  <style>
+    :root{
+      --bg:#fff7f9;--card-bg:#fff;--accent:#f8d8e6;--muted:#caa9b6;--text:#4b3a3f;
+      font-family:'Segoe UI', Roboto, "Noto Sans Thai", system-ui, sans-serif;
+    }
+    body{margin:0;background:linear-gradient(180deg,#fff7fb,#f7fbff 60%);color:var(--text);display:flex;flex-direction:column;align-items:center;padding:28px}
+    h1{font-size:20px;margin:0}
+    .lead{color:var(--muted);margin-bottom:20px}
+    .btn{background:#ffffffaa;border:1px solid #f0dce6;padding:10px 18px;border-radius:12px;cursor:pointer;transition:.2s}
+    .btn:hover{background:#fff}
+    .deck{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;width:100%;max-width:980px;margin-top:20px}
+    .card{width:180px;aspect-ratio:2/3;background:var(--card-bg);border-radius:14px;box-shadow:0 6px 14px rgba(70,50,80,0.08);overflow:hidden;border:1px solid #f2e6ea;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center;animation:fadein .6s ease-in}
+    .title{font-weight:700;margin:10px 0 4px;font-size:16px}
+    .subtitle{font-size:12px;color:var(--muted)}
+    @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  </style>
+</head>
+<body>
+  <h1>สุ่มไพ่ทาโร่ 3 ใบ</h1>
+  <div class="lead">แตะปุ่มด้านล่างเพื่อดูดวงวันนี้ในสไตล์พาสเทลน่ารัก</div>
+  <button class="btn" onclick="drawCards()">✨ สุ่มไพ่ 3 ใบ ✨</button>
+  <div class="deck" id="deck"></div>  <script>
+    const cards=[
+      {title:'The Fool — เด็กขี้เบลอ',desc:'พร้อมพัง แต่ก็พร้อมปัง — ลุยเลยอย่าเกรงใจ'},
+      {title:'The Lovers — คู่ซี้สื่อรัก',desc:'ใจมันฟู แต่สมองบอกอย่าเพ้อ — รีบคุยก่อนใครจะจีบ'},
+      {title:'The Sun — ออร่าพุ่ง',desc:'แสงมาแล้ว แต่อย่าลืมทากันแดดด้วย — ปังแบบมีสติ'},
+      {title:'The Moon — สับสนในใจ',desc:'ทุกอย่างดูงง อย่าเพิ่งตัดสินอะไรตอนนี้'},
+      {title:'The Star — ความหวังใหม่',desc:'ฝันที่รอมานานเริ่มเห็นแสง แต่อย่าลืมลงมือด้วย'},
+      {title:'The Magician — นักสร้างสรรค์',desc:'นายทำได้ทุกอย่างแค่เชื่อในสกิลตัวเอง'},
+      {title:'The Tower — พังเพื่อเริ่มใหม่',desc:'มันไม่ใช่จุดจบ แค่บทเรียนราคาแพง'},
+      {title:'The Empress — ความรักและความอบอุ่น',desc:'ช่วงนี้ดึงดูดคนดี ๆ เข้ามาในชีวิต'},
+      {title:'The Hermit — สงบจิตใจ',desc:'พักหน่อย แล้วค่อยคิดใหม่ มันจะชัดขึ้นเอง'},
+      {title:'Justice — ความยุติธรรม',desc:'สิ่งที่ทำจะย้อนกลับมาหา อย่ากลัวแค่ทำดีไว้ก่อน'}
+    ];
+
+    function drawCards(){
+      const deck=document.getElementById('deck');
+      deck.innerHTML='';
+      const chosen=[...cards].sort(()=>Math.random()-0.5).slice(0,3);
+      chosen.forEach(c=>{
+        const div=document.createElement('div');
+        div.className='card';
+        div.innerHTML=`<div class='title'>${c.title}</div><div class='subtitle'>${c.desc}</div>`;
+        deck.appendChild(div);
+      });
+    }
+  </script></body>
+</html>
